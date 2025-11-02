@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Icon Generator</title>
+  </head>
+  <body>
+    <canvas id="canvas16" width="16" height="16"></canvas>
+    <canvas id="canvas32" width="32" height="32"></canvas>
+    <canvas id="canvas48" width="48" height="48"></canvas>
+    <canvas id="canvas128" width="128" height="128"></canvas>
+
+    <script>
+      function createIcon(size, canvasId) {
+        const canvas = document.getElementById(canvasId);
+        const ctx = canvas.getContext("2d");
+
+        // Clear canvas
+        ctx.clearRect(0, 0, size, size);
+
+        // Create gradient
+        const gradient = ctx.createLinearGradient(0, 0, size, size);
+        gradient.addColorStop(0, "#667eea");
+        gradient.addColorStop(1, "#764ba2");
+
+        // Draw background circle
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, size / 2 - 2, 0, 2 * Math.PI);
+        ctx.fill();
+
+        // Draw white border
+        ctx.strokeStyle = "#fff";
+        ctx.lineWidth = Math.max(1, size / 32);
+        ctx.stroke();
+
+        // Draw clipboard
+        const scale = size / 128;
+        const clipboardX = size / 2 - 24 * scale;
+        const clipboardY = size / 2 - 30 * scale;
+        const clipboardW = 48 * scale;
+        const clipboardH = 60 * scale;
+
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(clipboardX, clipboardY, clipboardW, clipboardH);
+
+        // Draw clipboard top
+        ctx.fillStyle = "#667eea";
+        ctx.fillRect(
+          clipboardX + 10 * scale,
+          clipboardY - 5 * scale,
+          28 * scale,
+          8 * scale
+        );
+
+        // Draw text lines
+        ctx.fillStyle = "#667eea";
+        ctx.globalAlpha = 0.7;
+        ctx.fillRect(
+          clipboardX + 5 * scale,
+          clipboardY + 15 * scale,
+          38 * scale,
+          3 * scale
+        );
+        ctx.fillRect(
+          clipboardX + 5 * scale,
+          clipboardY + 22 * scale,
+          30 * scale,
+          3 * scale
+        );
+        ctx.fillRect(
+          clipboardX + 5 * scale,
+          clipboardY + 29 * scale,
+          35 * scale,
+          3 * scale
+        );
+        ctx.globalAlpha = 1;
+
+        // Draw copy arrow
+        const arrowX = size / 2 + 15 * scale;
+        const arrowY = size / 2 + 15 * scale;
+        const arrowSize = 10 * scale;
+
+        ctx.strokeStyle = "#fff";
+        ctx.lineWidth = Math.max(1, size / 32);
+        ctx.lineCap = "round";
+
+        // Arrow box
+        ctx.strokeRect(arrowX, arrowY, arrowSize, arrowSize);
+
+        // Arrow lines
+        ctx.beginPath();
+        ctx.moveTo(arrowX + arrowSize, arrowY);
+        ctx.lineTo(arrowX + arrowSize + arrowSize / 2, arrowY + arrowSize / 2);
+        ctx.moveTo(arrowX + arrowSize, arrowY + arrowSize);
+        ctx.lineTo(arrowX + arrowSize + arrowSize / 2, arrowY + arrowSize / 2);
+        ctx.stroke();
+      }
+
+      // Create all icons
+      createIcon(16, "canvas16");
+      createIcon(32, "canvas32");
+      createIcon(48, "canvas48");
+      createIcon(128, "canvas128");
+
+      // Download function
+      function downloadCanvas(canvasId, filename) {
+        const canvas = document.getElementById(canvasId);
+        const link = document.createElement("a");
+        link.download = filename;
+        link.href = canvas.toDataURL();
+        link.click();
+      }
+
+      // Auto download after a short delay
+      setTimeout(() => {
+        downloadCanvas("canvas16", "icon16.png");
+        downloadCanvas("canvas32", "icon32.png");
+        downloadCanvas("canvas48", "icon48.png");
+        downloadCanvas("canvas128", "icon128.png");
+      }, 1000);
+    </script>
+  </body>
+</html>

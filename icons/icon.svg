@@ -1,0 +1,27 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="60" fill="url(#grad1)" stroke="#fff" stroke-width="4"/>
+  
+  <!-- Clipboard icon -->
+  <rect x="40" y="30" width="48" height="60" rx="4" fill="#fff" stroke="#667eea" stroke-width="2"/>
+  
+  <!-- Clipboard top -->
+  <rect x="50" y="25" width="28" height="8" rx="2" fill="#667eea"/>
+  
+  <!-- Text lines -->
+  <rect x="45" y="45" width="38" height="3" rx="1.5" fill="#667eea" opacity="0.7"/>
+  <rect x="45" y="52" width="30" height="3" rx="1.5" fill="#667eea" opacity="0.7"/>
+  <rect x="45" y="59" width="35" height="3" rx="1.5" fill="#667eea" opacity="0.7"/>
+  
+  <!-- Copy arrow -->
+  <path d="M75 75 L85 75 L85 85 L75 85 Z" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M80 80 L90 80 L90 90" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M85 75 L90 80 L85 85" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+</svg>

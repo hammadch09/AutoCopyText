@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Final Test - Auto Copy Text</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        line-height: 1.6;
+      }
+      .success {
+        background: #d4edda;
+        color: #155724;
+        padding: 15px;
+        border-radius: 8px;
+        margin: 20px 0;
+        border: 1px solid #c3e6cb;
+      }
+      .test-area {
+        background: #f8f9fa;
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 8px;
+        border-left: 4px solid #007bff;
+      }
+      .error-log {
+        background: #f8d7da;
+        color: #721c24;
+        padding: 10px;
+        border-radius: 5px;
+        font-family: monospace;
+        font-size: 12px;
+        margin: 10px 0;
+        max-height: 200px;
+        overflow-y: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🎉 Final Test - Auto Copy Text Extension</h1>
+
+    <div class="success">
+      <h3>✅ Extension Status</h3>
+      <p>
+        This page tests the final version of the Auto Copy Text extension with
+        all range errors fixed.
+      </p>
+    </div>
+
+    <div class="test-area">
+      <h3>📋 Test Instructions</h3>
+      <ol>
+        <li>Make sure the extension is loaded and enabled</li>
+        <li>Select any text below with your mouse</li>
+        <li>Text should copy automatically (no clicking needed)</li>
+        <li>Look for "✓ Copied!" indicator</li>
+        <li>Try pasting (Ctrl+V) to verify</li>
+        <li>Check the error log below for any issues</li>
+      </ol>
+    </div>
+
+    <div class="test-area">
+      <h3>🧪 Test Text</h3>
+      <p>
+        This is a test paragraph. Select any part of this text to test the
+        auto-copy functionality. The extension should work without any range
+        errors.
+      </p>
+
+      <p>
+        You can also test with <strong>bold text</strong>, <em>italic text</em>,
+        and <a href="#">links</a>.
+      </p>
+
+      <p>Special characters: !@#$%^&*()_+-=[]{}|;':",./<>?</p>
+
+      <p>Numbers: 1234567890</p>
+
+      <p>Short text: Hi</p>
+
+      <p>
+        Long text: This is a very long paragraph with lots of text that should
+        be easy to select and copy without any range errors. Lorem ipsum dolor
+        sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
+        ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+        exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+      </p>
+    </div>
+
+    <div class="test-area">
+      <h3>🔍 Error Log</h3>
+      <div id="error-log" class="error-log">No errors detected...</div>
+      <button onclick="clearErrorLog()">Clear Log</button>
+    </div>
+
+    <div class="test-area">
+      <h3>📊 Selection Counter</h3>
+      <p>Text selections made: <span id="selection-count">0</span></p>
+      <p>Last selected text: <span id="last-selection">None</span></p>
+    </div>
+
+    <script>
+      let selectionCount = 0;
+      let errorLog = [];
+
+      // Monitor for errors
+      window.addEventListener("error", function (e) {
+        const error = {
+          message: e.message,
+          filename: e.filename,
+          lineno: e.lineno,
+          colno: e.colno,
+          timestamp: new Date().toLocaleTimeString(),
+        };
+        errorLog.push(error);
+        updateErrorLog();
+      });
+
+      // Monitor for unhandled promise rejections
+      window.addEventListener("unhandledrejection", function (e) {
+        const error = {
+          message: e.reason?.message || e.reason,
+          type: "Promise Rejection",
+          timestamp: new Date().toLocaleTimeString(),
+        };
+        errorLog.push(error);
+        updateErrorLog();
+      });
+
+      // Monitor text selections
+      document.addEventListener("selectionchange", function () {
+        const selection = window.getSelection();
+        const selectedText = selection.toString().trim();
+
+        if (selectedText) {
+          selectionCount++;
+          document.getElementById("selection-count").textContent =
+            selectionCount;
+          document.getElementById("last-selection").textContent =
+            selectedText.length > 50
+              ? selectedText.substring(0, 50) + "..."
+              : selectedText;
+        }
+      });
+
+      function updateErrorLog() {
+        const logDiv = document.getElementById("error-log");
+        if (errorLog.length === 0) {
+          logDiv.textContent = "No errors detected...";
+        } else {
+          logDiv.innerHTML = errorLog
+            .map(
+              (error) =>
+                `[${error.timestamp}] ${error.type || "Error"}: ${
+                  error.message
+                }`
+            )
+            .join("<br>");
+        }
+      }
+
+      function clearErrorLog() {
+        errorLog = [];
+        updateErrorLog();
+      }
+
+      console.log(
+        "Final test page loaded. Extension should work without range errors."
+      );
+    </script>
+  </body>
+</html>

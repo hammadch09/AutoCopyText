@@ -1,0 +1,221 @@
+/* Auto Copy Text - Content Script Styles */
+/* Styles for visual feedback elements injected into web pages */
+
+/* Selection indicator */
+#auto-copy-indicator {
+  position: absolute !important;
+  background: #4CAF50 !important;
+  color: white !important;
+  padding: 4px 8px !important;
+  border-radius: 4px !important;
+  font-size: 12px !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
+  z-index: 10000 !important;
+  pointer-events: none !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.3px !important;
+  text-transform: uppercase !important;
+  animation: fadeInScale 0.2s ease-out !important;
+}
+
+/* Copy notification */
+#auto-copy-notification {
+  position: fixed !important;
+  top: 20px !important;
+  right: 20px !important;
+  background: #4CAF50 !important;
+  color: white !important;
+  padding: 12px 16px !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
+  z-index: 10001 !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
+  max-width: 300px !important;
+  animation: slideIn 0.3s ease-out !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+}
+
+/* Error notification */
+#auto-copy-error {
+  position: fixed !important;
+  top: 20px !important;
+  right: 20px !important;
+  background: #f44336 !important;
+  color: white !important;
+  padding: 12px 16px !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
+  z-index: 10001 !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
+  max-width: 300px !important;
+  animation: slideIn 0.3s ease-out !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+}
+
+/* Success notification */
+#auto-copy-success {
+  position: fixed !important;
+  top: 20px !important;
+  right: 20px !important;
+  background: #4CAF50 !important;
+  color: white !important;
+  padding: 12px 16px !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
+  z-index: 10001 !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
+  max-width: 300px !important;
+  animation: slideIn 0.3s ease-out !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+}
+
+/* Text selection highlight */
+.auto-copy-selected {
+  background: rgba(76, 175, 80, 0.2) !important;
+  border-radius: 2px !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.auto-copy-selected:hover {
+  background: rgba(76, 175, 80, 0.3) !important;
+}
+
+/* Animations */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+/* Pulse animation for active elements */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(76, 175, 80, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  #auto-copy-notification,
+  #auto-copy-error,
+  #auto-copy-success {
+    top: 10px !important;
+    right: 10px !important;
+    left: 10px !important;
+    max-width: none !important;
+    font-size: 13px !important;
+    padding: 10px 14px !important;
+  }
+  
+  #auto-copy-indicator {
+    font-size: 11px !important;
+    padding: 3px 6px !important;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  #auto-copy-indicator {
+    background: #2e7d32 !important;
+    color: #e8f5e8 !important;
+  }
+  
+  #auto-copy-notification,
+  #auto-copy-success {
+    background: #2e7d32 !important;
+    color: #e8f5e8 !important;
+  }
+  
+  #auto-copy-error {
+    background: #c62828 !important;
+    color: #ffebee !important;
+  }
+  
+  .auto-copy-selected {
+    background: rgba(46, 125, 50, 0.3) !important;
+  }
+  
+  .auto-copy-selected:hover {
+    background: rgba(46, 125, 50, 0.4) !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  #auto-copy-indicator,
+  #auto-copy-notification,
+  #auto-copy-success {
+    border: 2px solid #000 !important;
+    font-weight: 700 !important;
+  }
+  
+  #auto-copy-error {
+    border: 2px solid #000 !important;
+    font-weight: 700 !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  #auto-copy-indicator,
+  #auto-copy-notification,
+  #auto-copy-error,
+  #auto-copy-success {
+    animation: none !important;
+  }
+  
+  .auto-copy-selected {
+    transition: none !important;
+  }
+}

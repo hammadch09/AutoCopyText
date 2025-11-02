@@ -1,0 +1,30 @@
+{
+    "name": "auto-copy-text-extension",
+    "version": "1.0.0",
+    "description": "Chrome extension that automatically copies text when you click on it",
+    "main": "manifest.json",
+    "scripts": {
+        "build": "echo 'No build process needed for this extension'",
+        "lint": "echo 'Linting can be added with ESLint if needed'",
+        "test": "echo 'Tests can be added with Jest if needed'"
+    },
+    "keywords": [
+        "chrome-extension",
+        "auto-copy",
+        "text-selection",
+        "clipboard",
+        "productivity"
+    ],
+    "author": "Your Name",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/yourusername/auto-copy-text.git"
+    },
+    "bugs": {
+        "url": "https://github.com/yourusername/auto-copy-text/issues"
+    },
+    "homepage": "https://github.com/yourusername/auto-copy-text#readme",
+    "devDependencies": {},
+    "dependencies": {}
+}

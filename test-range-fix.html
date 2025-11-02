@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Range Fix Test</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        line-height: 1.6;
+      }
+      .test-case {
+        background: #f0f0f0;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 5px;
+        border-left: 4px solid #4caf50;
+      }
+      .short-text {
+        font-size: 12px;
+      }
+      .long-text {
+        font-size: 18px;
+      }
+      .mixed-content {
+        font-size: 14px;
+      }
+      .special-chars {
+        font-family: monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🔧 Range Fix Test Page</h1>
+    <p>
+      This page tests various text selection scenarios that previously caused
+      range errors.
+    </p>
+
+    <div class="test-case">
+      <h3>Test 1: Short Text (Previously Caused Error)</h3>
+      <p class="short-text">Hi</p>
+      <p>Select the word "Hi" above - should copy without errors.</p>
+    </div>
+
+    <div class="test-case">
+      <h3>Test 2: Single Character</h3>
+      <p class="short-text">A</p>
+      <p>Select the single character "A" above.</p>
+    </div>
+
+    <div class="test-case">
+      <h3>Test 3: Empty Text Node</h3>
+      <p>This has <span></span> an empty span.</p>
+      <p>Select text around the empty span.</p>
+    </div>
+
+    <div class="test-case">
+      <h3>Test 4: Mixed Content</h3>
+      <div class="mixed-content">
+        <strong>Bold</strong> and <em>italic</em> and <a href="#">link</a> text.
+      </div>
+      <p>Select across different elements.</p>
+    </div>
+
+    <div class="test-case">
+      <h3>Test 5: Special Characters</h3>
+      <p class="special-chars">!@#$%^&*()_+-=[]{}|;':",./<>?</p>
+      <p>Select special characters.</p>
+    </div>
+
+    <div class="test-case">
+      <h3>Test 6: Long Text</h3>
+      <p class="long-text">
+        This is a very long paragraph with lots of text that should be easy to
+        select and copy without any range errors. Lorem ipsum dolor sit amet,
+        consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+        et dolore magna aliqua.
+      </p>
+      <p>Select parts of this long text.</p>
+    </div>
+
+    <div class="test-case">
+      <h3>Test 7: Nested Elements</h3>
+      <div>
+        <p>Outer paragraph</p>
+        <div>
+          <span>Inner span</span>
+          <p>Inner paragraph</p>
+        </div>
+      </div>
+      <p>Select text across nested elements.</p>
+    </div>
+
+    <div class="test-case">
+      <h3>Test 8: Dynamic Content</h3>
+      <div id="dynamic-content">
+        <p>This content will change</p>
+      </div>
+      <button onclick="changeContent()">Change Content</button>
+      <p>Select text, then click the button and try selecting again.</p>
+    </div>
+
+    <script>
+      function changeContent() {
+        const div = document.getElementById("dynamic-content");
+        div.innerHTML = "<p>Content changed! <span>New text</span> here.</p>";
+      }
+
+      // Monitor for errors
+      window.addEventListener("error", function (e) {
+        console.error("Error caught:", e.error);
+      });
+
+      // Log selection events
+      document.addEventListener("selectionchange", function () {
+        const selection = window.getSelection();
+        if (selection.toString().trim()) {
+          console.log("Text selected:", selection.toString());
+        }
+      });
+
+      console.log(
+        "Range fix test page loaded. Try selecting various text elements."
+      );
+    </script>
+  </body>
+</html>
